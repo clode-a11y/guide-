@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкция по разработке | Vietnam Routes</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --bg-secondary: #161b22;
+            --border: #30363d;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #58a6ff;
+            --green: #3fb950;
+            --yellow: #d29922;
+            --red: #f85149;
+            --purple: #a371f7;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 20px;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .project-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-version { background: var(--green); color: #000; }
+        .badge-status { background: var(--yellow); color: #000; }
+        .badge-license { background: var(--purple); color: #fff; }
+
+        /* Navigation */
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            gap: 5px;
+            list-style: none;
+            overflow-x: auto;
+        }
+
+        nav a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: var(--text);
+            border-bottom-color: var(--border);
+        }
+
+        nav a.active {
+            color: var(--text);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin: 25px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        /* Code Blocks */
+        pre {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        pre code {
+            color: var(--text);
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--border);
+            padding: 8px 15px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: -1px;
+        }
+
+        .code-lang {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        .inline-code {
+            background: rgba(110, 118, 129, 0.4);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+        }
+
+        /* Steps */
+        .steps {
+            counter-reset: step;
+        }
+
+        .step {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background: var(--accent);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: var(--text-muted);
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .card h4 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* File Tree */
+        .file-tree {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        .file-tree ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .file-tree > ul {
+            padding-left: 0;
+        }
+
+        .file-tree li {
+            padding: 3px 0;
+            color: var(--text);
+        }
+
+        .folder { color: var(--accent); }
+        .file { color: var(--text-muted); }
+        .file-html { color: var(--green); }
+        .file-css { color: var(--purple); }
+        .file-js { color: var(--yellow); }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--bg-secondary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--text);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: flex;
+            gap: 12px;
+        }
+
+        .alert-info {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--accent);
+        }
+
+        .alert-warning {
+            background: rgba(210, 153, 34, 0.1);
+            border: 1px solid var(--yellow);
+        }
+
+        .alert-success {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid var(--green);
+        }
+
+        .alert-icon {
+            font-size: 1.2rem;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-content strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .alert-content p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Links */
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .step {
+                padding-left: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="project-badge">
+                <span>📂</span>
+                <span>clode-a11y/guide-</span>
+            </div>
+            <h1>Vietnam Routes</h1>
+            <p>Инструкция по разработке проекта локальных маршрутов Вьетнама для гидов</p>
+            <div class="badges">
+                <span class="badge badge-version">v1.0.0</span>
+                <span class="badge badge-status">В разработке</span>
+                <span class="badge badge-license">MIT</span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#start" class="active">Быстрый старт</a></li>
+            <li><a href="#structure">Структура</a></li>
+            <li><a href="#development">Разработка</a></li>
+            <li><a href="#git">Git workflow</a></li>
+            <li><a href="#deploy">Деплой</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Quick Start -->
+        <section id="start">
+            <h2>🚀 Быстрый старт</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <h4>Клонировать репозиторий</h4>
+                    <p>Скачайте проект на локальную машину</p>
+                    <div class="code-header">
+                        <span class="code-lang">bash</span>
+                        <button class="copy-btn">Копировать</button>
+                    </div>
+                    <pre><code>git clone https://github.com/clode-a11y/guide-.git
+cd guide-</code></pre>
+                </div>
+
+                <div class="step">
+                    <h4>Открыть проект</h4>
+                    <p>Откройте папку в вашем редакторе кода</p>
+                    <div class="code-header">
+                        <span class="code-lang">bash</span>
+                        <button class="copy-btn">Копировать</button>
+                    </div>
+                    <pre><code>code .  # для VS Code</code></pre>
+                </div>
+
+                <div class="step">
+                    <h4>Запустить локально</h4>
+                    <p>Откройте index.html в браузере или используйте Live Server</p>
+                    <div class="code-header">
+                        <span class="code-lang">bash</span>
+                        <button class="copy-btn">Копировать</button>
+                    </div>
+                    <pre><code># С помощью Python
+python -m http.server 3000
+
+# Или откройте файл напрямую
+start index.html</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structure -->
+        <section id="structure">
+            <h2>📁 Структура проекта</h2>
+
+            <div class="file-tree">
+                <ul>
+                    <li><span class="folder">📂 guide-/</span>
+                        <ul>
+                            <li><span class="file-html">📄 index.html</span> — главная страница</li>
+                            <li><span class="file-html">📄 routes.html</span> — каталог маршрутов</li>
+                            <li><span class="file-html">📄 route-detail.html</span> — детали маршрута</li>
+                            <li><span class="folder">📂 css/</span>
+                                <ul>
+                                    <li><span class="file-css">📄 style.css</span> — основные стили</li>
+                                    <li><span class="file-css">📄 components.css</span> — компоненты</li>
+                                </ul>
+                            </li>
+                            <li><span class="folder">📂 js/</span>
+                                <ul>
+                                    <li><span class="file-js">📄 app.js</span> — логика приложения</li>
+                                    <li><span class="file-js">📄 routes-data.js</span> — данные маршрутов</li>
+                                </ul>
+                            </li>
+                            <li><span class="folder">📂 images/</span>
+                                <ul>
+                                    <li><span class="file">📷 routes/</span> — фото маршрутов</li>
+                                    <li><span class="file">📷 icons/</span> — иконки</li>
+                                </ul>
+                            </li>
+                            <li><span class="file">📄 README.md</span></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Development -->
+        <section id="development">
+            <h2>💻 Разработка</h2>
+
+            <h3>Технологии</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h4>HTML5</h4>
+                    <p>Семантическая вёрстка, доступность</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h4>CSS3</h4>
+                    <p>Flexbox, Grid, переменные, анимации</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h4>JavaScript</h4>
+                    <p>Vanilla JS, ES6+, модули</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h4>Responsive</h4>
+                    <p>Mobile-first подход</p>
+                </div>
+            </div>
+
+            <h3>Соглашения по коду</h3>
+            <table>
+                <tr>
+                    <th>Правило</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td>CSS классы — kebab-case</td>
+                    <td><code class="inline-code">.route-card</code></td>
+                </tr>
+                <tr>
+                    <td>JS переменные — camelCase</td>
+                    <td><code class="inline-code">routeData</code></td>
+                </tr>
+                <tr>
+                    <td>Файлы — kebab-case</td>
+                    <td><code class="inline-code">route-detail.html</code></td>
+                </tr>
+                <tr>
+                    <td>Отступы — 4 пробела</td>
+                    <td>—</td>
+                </tr>
+            </table>
+
+            <div class="alert alert-info">
+                <span class="alert-icon">💡</span>
+                <div class="alert-content">
+                    <strong>Совет</strong>
+                    <p>Используйте расширение Prettier для автоформатирования кода</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Git Workflow -->
+        <section id="git">
+            <h2>🔀 Git workflow</h2>
+
+            <h3>Ветки</h3>
+            <table>
+                <tr>
+                    <th>Ветка</th>
+                    <th>Назначение</th>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">main</code></td>
+                    <td>Продакшн — стабильная версия</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">develop</code></td>
+                    <td>Разработка — текущие изменения</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">feature/*</code></td>
+                    <td>Новые функции</td>
+                </tr>
+                <tr>
+                    <td><code class="inline-code">fix/*</code></td>
+                    <td>Исправления багов</td>
+                </tr>
+            </table>
+
+            <h3>Создание новой фичи</h3>
+            <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Копировать</button>
+            </div>
+            <pre><code># Создать ветку от develop
+git checkout develop
+git pull origin develop
+git checkout -b feature/new-route-page
+
+# Внести изменения и закоммитить
+git add .
+git commit -m "Add new route detail page"
+
+# Запушить и создать PR
+git push origin feature/new-route-page</code></pre>
+
+            <h3>Формат коммитов</h3>
+            <div class="code-header">
+                <span class="code-lang">text</span>
+                <button class="copy-btn">Копировать</button>
+            </div>
+            <pre><code>feat: добавить страницу маршрута
+fix: исправить отображение карты
+docs: обновить README
+style: форматирование кода
+refactor: рефакторинг компонента карточки</code></pre>
+
+            <div class="alert alert-warning">
+                <span class="alert-icon">⚠️</span>
+                <div class="alert-content">
+                    <strong>Важно</strong>
+                    <p>Не пушьте напрямую в main! Всегда создавайте Pull Request</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deploy -->
+        <section id="deploy">
+            <h2>🚀 Деплой</h2>
+
+            <h3>Vercel (рекомендуется)</h3>
+            <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Копировать</button>
+            </div>
+            <pre><code># Установить Vercel CLI
+npm install -g vercel
+
+# Деплой
+vercel --prod</code></pre>
+
+            <h3>GitHub Pages</h3>
+            <div class="code-header">
+                <span class="code-lang">bash</span>
+                <button class="copy-btn">Копировать</button>
+            </div>
+            <pre><code># В настройках репозитория:
+# Settings → Pages → Source → main branch</code></pre>
+
+            <div class="alert alert-success">
+                <span class="alert-icon">✅</span>
+                <div class="alert-content">
+                    <strong>Готово!</strong>
+                    <p>После деплоя сайт будет доступен по адресу вашего проекта</p>
+                </div>
+            </div>
+
+            <h3>Чек-лист перед деплоем</h3>
+            <ul style="padding-left: 20px; color: var(--text-muted);">
+                <li>Проверить все ссылки</li>
+                <li>Протестировать на мобильных</li>
+                <li>Проверить скорость загрузки</li>
+                <li>Валидация HTML/CSS</li>
+                <li>Проверить мета-теги и SEO</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>Vietnam Routes Documentation © 2026 | <a href="https://github.com/clode-a11y/guide-">GitHub</a></p>
+    </footer>
+
+    <script>
+        // Copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.closest('.code-header').nextElementSibling.textContent;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'Скопировано!';
+                setTimeout(() => btn.textContent = 'Копировать', 2000);
+            });
+        });
+
+        // Active nav link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
